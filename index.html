@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>Feliz cumpleaños, Carlos</title>
+        <meta name="claude:search" content="Tarjeta de cumpleaños animada sobre fondo negro. Se abre como una tarjeta real, aparece un caballero oscuro con armadura cuyo sable de energía roja escribe el nombre Carlos en el aire, y después surge un mensaje de felicitación firmado por Marlin. Estilo cinematográfico de ciencia ficción." />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&display=swap" rel="stylesheet" />
+        <style>
+            :root {
+                --bg: #000;
+                --red: #ff2330;
+                --red-soft: #ff6b73;
+                --ink: #f2e9e9;
+                --card: #0a0a0d;
+                box-sizing: border-box;
+                padding-top: env(safe-area-inset-top, 0px);
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                min-height: 100%;
+                margin: 0;
+            }
+            body {
+                background: var(--bg);
+                color: var(--ink);
+                overflow-x: hidden;
+                min-height: 100vh;
+                font-family: "Cinzel", Georgia, serif;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                gap: 16px;
+                padding: 14px 0;
+                background-image: radial-gradient(1px 1px at 12% 18%, #fff6 50%, transparent 51%), radial-gradient(1px 1px at 78% 12%, #fff5 50%, transparent 51%), radial-gradient(1px 1px at 30% 82%, #fff4 50%, transparent 51%), radial-gradient(1px 1px at 90% 70%, #fff6 50%, transparent 51%);
+            }
+            .scene {
+                perspective: 1600px;
+                width: min(94vw, 500px);
+            }
+            .card {
+                position: relative;
+                width: 100%;
+                background: radial-gradient(ellipse at 50% 40%, #1a0508 0%, var(--card) 65%);
+                border: 1px solid #3a1015;
+                border-radius: 6px;
+                box-shadow:
+                    0 0 60px #ff23301f,
+                    0 20px 60px #000;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 6px;
+                padding: 10px 10px 18px;
+            }
+            .cover {
+                position: absolute;
+                inset: 0;
+                z-index: 5;
+                border-radius: 6px;
+                background: linear-gradient(145deg, #15151a, #050507);
+                border: 1px solid #5a1a20;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                transform-origin: left center;
+                backface-visibility: hidden;
+                box-shadow: 0 0 40px #ff23302a inset;
+            }
+            .cover .ring {
+                width: 96px;
+                height: 96px;
+                border-radius: 50%;
+                border: 2px solid var(--red);
+                box-shadow:
+                    0 0 18px var(--red),
+                    0 0 18px var(--red) inset;
+                position: relative;
+            }
+            .cover .ring::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                top: -30px;
+                width: 3px;
+                height: 156px;
+                background: linear-gradient(var(--red), #fff, var(--red));
+                transform: translateX(-50%) rotate(35deg);
+                border-radius: 3px;
+                box-shadow: 0 0 12px var(--red);
+            }
+            .cover h2 {
+                margin: 0;
+                font-weight: 500;
+                letter-spacing: 0.18em;
+                font-size: clamp(16px, 4.6vw, 22px);
+                text-transform: uppercase;
+                color: var(--red-soft);
+                text-align: center;
+            }
+
+            svg.stage {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+            #fig {
+                opacity: 0;
+            }
+            .sil {
+                fill: #0a0a0e;
+                stroke: #4a1820;
+                stroke-width: 1.6;
+                stroke-linejoin: round;
+            }
+            .sil2 {
+                fill: #121217;
+                stroke: #4a1820;
+                stroke-width: 1.4;
+                stroke-linejoin: round;
+            }
+            .fold {
+                fill: none;
+                stroke: #1d1d24;
+                stroke-width: 2;
+            }
+            .eye {
+                stroke: var(--red);
+                stroke-width: 3;
+                stroke-linecap: round;
+                filter: drop-shadow(0 0 4px var(--red));
+            }
+            .led {
+                fill: var(--red);
+                filter: drop-shadow(0 0 3px var(--red));
+            }
+            .g {
+                fill: none;
+                stroke: var(--red);
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .bg1 {
+                stroke-width: 14;
+                opacity: 0.5;
+                filter: blur(6px);
+            }
+            .bg2 {
+                stroke-width: 7;
+                filter: drop-shadow(0 0 6px var(--red)) drop-shadow(0 0 14px var(--red));
+            }
+            .bg3 {
+                stroke: #fff;
+                stroke-width: 2.6;
+            }
+            .name-g {
+                stroke-dasharray: 1;
+                stroke-dashoffset: 1;
+                opacity: 0;
+            }
+            .name-g.a {
+                stroke-width: 6;
+                filter: drop-shadow(0 0 6px var(--red)) drop-shadow(0 0 16px #ff2330cc);
+            }
+            .name-g.b {
+                stroke: #fff;
+                stroke-width: 1.8;
+                opacity: 0;
+            }
+            #spark {
+                opacity: 0;
+                fill: #fff;
+                filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px var(--red)) drop-shadow(0 0 26px var(--red));
+            }
+
+            .msg {
+                text-align: center;
+                max-width: 390px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding: 0 8px;
+            }
+            .msg p {
+                margin: 0;
+                opacity: 0;
+                transform: translateY(8px);
+                font-size: clamp(12px, 3.4vw, 15px);
+                line-height: 1.5;
+                color: #d9cfcf;
+                letter-spacing: 0.03em;
+            }
+            .msg p.big {
+                font-size: clamp(17px, 5vw, 22px);
+                color: var(--red-soft);
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+            }
+            button {
+                font: inherit;
+                background: none;
+                color: #8a6a6d;
+                border: 1px solid #3a1015;
+                border-radius: 999px;
+                padding: 8px 18px;
+                cursor: pointer;
+                letter-spacing: 0.1em;
+                font-size: 12px;
+                text-transform: uppercase;
+            }
+            button:hover {
+                color: var(--red-soft);
+                border-color: var(--red);
+            }
+
+            .play .cover {
+                animation: open 1.8s cubic-bezier(0.6, 0.05, 0.3, 1) 0.6s both;
+            }
+            .play #fig {
+                animation: fadeIn 1.2s ease 2.5s both;
+            }
+            .play .msg p:nth-child(1) {
+                animation: rise 1.2s ease 10.6s both;
+            }
+            .play .msg p:nth-child(2) {
+                animation: rise 1.2s ease 11.8s both;
+            }
+            .play .msg p:nth-child(3) {
+                animation: rise 1.2s ease 13.2s both;
+            }
+            .play .msg p:nth-child(4) {
+                animation: rise 1.2s ease 14.6s both;
+            }
+            @keyframes open {
+                0% {
+                    transform: rotateY(0);
+                }
+                85% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: rotateY(-170deg);
+                    opacity: 0;
+                    visibility: hidden;
+                }
+            }
+            @keyframes fadeIn {
+                to {
+                    opacity: 1;
+                }
+            }
+            @keyframes rise {
+                to {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="scene" id="scene">
+            <div class="card">
+                <div class="cover">
+                    <div class="ring"></div>
+                    <h2>Una felicitación<br />para ti</h2>
+                </div>
+
+                <svg class="stage" viewBox="0 0 400 470" role="img" aria-label="Un caballero oscuro con armadura escribe el nombre Carlos en el aire con su sable de energía roja">
+                    <g id="fig" transform="translate(70,160) scale(.72)">
+                        <path class="sil" d="M150 186 C100 192 70 250 55 330 L32 415 L268 415 L245 330 C230 250 200 192 150 186Z" />
+                        <path class="fold" d="M120 260 L96 415 M150 240 L150 415 M180 260 L204 415 M90 300 L70 415" />
+                        <path class="sil" d="M98 186 L130 192 L128 252 L122 298 L96 294 L100 248Z" />
+                        <path class="sil2" d="M92 290 L124 296 L122 320 L96 316Z" />
+                        <path class="sil2" d="M112 186 L188 186 L182 288 L118 288Z" />
+                        <rect class="sil" x="116" y="282" width="68" height="12" rx="2" />
+                        <rect class="sil" x="143" y="281" width="14" height="14" rx="2" />
+                        <rect class="sil" x="132" y="208" width="36" height="34" rx="3" />
+                        <circle class="led" cx="141" cy="219" r="2.4" />
+                        <circle class="led" cx="150" cy="219" r="2.4" />
+                        <circle class="led" cx="159" cy="219" r="2.4" />
+                        <path class="sil2" d="M126 160 L174 160 L184 188 L116 188Z" />
+                        <path class="sil" d="M222 176 L246 170 L288 214 L268 230Z" />
+                        <path class="sil" d="M268 230 L288 214 L264 154 L242 162Z" />
+                        <path class="sil2" d="M90 182 Q94 162 126 164 L128 198 Q104 206 90 182Z" />
+                        <path class="sil2" d="M210 164 Q242 162 246 182 Q232 206 208 198Z" />
+                        <path class="sil" d="M150 64 C120 64 110 92 112 122 L117 148 L128 164 L172 164 L183 148 L188 122 C190 92 180 64 150 64Z" />
+                        <path class="sil2" d="M150 36 L159 68 L141 68Z" />
+                        <path d="M122 100 L178 100 L170 116 L130 116Z" fill="#14040a" stroke="#4a1820" stroke-width="1.4" />
+                        <line class="eye" x1="128" y1="104" x2="145" y2="111" />
+                        <line class="eye" x1="172" y1="104" x2="155" y2="111" />
+                        <path class="sil2" d="M132 128 L168 128 L162 160 L138 160Z" />
+                        <path class="fold" d="M140 136 L160 136 M141 144 L159 144 M143 152 L157 152" />
+                        <rect x="246" y="126" width="10" height="34" rx="2" fill="#1b1b22" stroke="#4a1820" stroke-width="1.4" />
+                        <rect x="244" y="140" width="14" height="4" fill="#3a3a44" />
+                        <rect x="244" y="150" width="14" height="4" fill="#3a3a44" />
+                        <circle class="sil2" cx="252" cy="158" r="12" />
+                    </g>
+
+                    <path
+                        id="np"
+                        d="M75.2 72.5L75.2 72.8L75.2 73.3L75.2 74.1L75.2 75.1L75.5 76.1L76.0 77.1L76.8 78.2L77.8 79.2L79.1 80.0L80.6 80.5L82.4 80.7L84.4 80.7L86.5 80.5L88.5 80.0L90.6 79.2L92.6 78.2L94.4 76.9L95.9 75.4L97.2 73.6L98.2 71.5L99.0 69.5L99.5 67.4L99.8 65.4L99.8 63.3L99.5 61.3L99.0 59.2L98.2 57.2L97.2 55.2L95.9 53.4L94.4 51.8L92.6 50.6L90.6 49.5L88.3 48.8L85.7 48.3L82.9 48.0L79.8 48.0L76.8 48.3L73.7 48.8L70.6 49.5L67.6 50.6L64.7 51.8L62.2 53.4L59.9 55.2L57.8 57.2L55.8 59.5L53.8 62.1L51.7 64.9L49.7 67.9L47.9 70.8L46.3 73.3L45.1 75.6L44.0 77.7L43.0 80.2L42.0 83.3L41.0 86.9L39.9 91.0L39.2 95.0L38.7 99.1L38.4 103.2L38.4 107.3L38.7 111.2L39.2 114.7L39.9 118.1L41.0 121.1L42.0 123.7L43.0 125.7L44.0 127.3L45.1 128.3L46.3 129.3L47.9 130.3L49.7 131.4L51.7 132.4L53.8 133.1L55.8 133.7L57.8 133.9L59.9 133.9L62.2 133.7L64.7 133.1L67.6 132.4L70.6 131.4L73.4 130.1L76.0 128.5L78.3 126.8L80.3 124.7L82.1 122.7L83.7 120.6L84.9 118.6L86.0 116.5L86.7 115.0L87.2 114.0L87.5 113.5M144.8 109.4L144.5 108.9L144.0 107.8L143.2 106.3L142.2 104.2L140.9 102.5L139.4 100.9L137.6 99.6L135.6 98.6L133.5 97.9L131.5 97.3L129.4 97.1L127.4 97.1L125.3 97.3L123.3 97.9L121.3 98.6L119.2 99.6L117.4 100.7L115.9 101.7L114.6 102.7L113.6 103.7L112.6 105.0L111.5 106.6L110.5 108.3L109.5 110.4L108.7 112.4L108.2 114.5L108.0 116.5L108.0 118.6L108.2 120.6L108.7 122.7L109.5 124.7L110.5 126.8L111.8 128.5L113.3 130.1L115.1 131.4L117.2 132.4L119.2 133.1L121.3 133.7L123.3 133.9L125.3 133.9L127.4 133.7L129.4 133.1L131.5 132.4L133.5 131.4L135.3 130.1L136.8 128.5L138.1 126.8L139.1 124.7L140.4 121.6L142.0 117.5L143.8 112.4L145.8 106.3L147.1 103.0L147.6 102.5L147.3 104.8L146.3 109.9L145.5 114.5L145.0 118.6L144.8 122.1L144.8 125.2L145.0 127.8L145.5 129.8L146.3 131.4L147.3 132.4L148.4 133.1L149.4 133.7L150.4 133.9L151.4 133.9L152.7 133.7L154.2 133.1L156.0 132.4L158.1 131.4L159.9 130.3L161.4 129.3L162.7 128.3L163.7 127.3L165.0 125.7L166.5 123.7L168.3 121.1L170.3 118.1L172.4 115.0L174.4 111.9L176.5 108.9L178.5 105.8L180.3 103.0L181.8 100.4L183.1 98.1L184.1 96.1L184.9 95.0L185.4 95.0L185.7 96.1L185.7 98.1L186.4 99.6L188.0 100.7L190.3 101.2L193.4 101.2L195.9 101.4L198.0 101.9L199.5 102.7L200.5 103.7L201.3 105.0L201.8 106.6L202.0 108.3L202.0 110.4L201.8 112.7L201.3 115.2L200.5 118.1L199.5 121.1L198.7 123.7L198.2 125.7L198.0 127.3L198.0 128.3L198.2 129.3L198.7 130.3L199.5 131.4L200.5 132.4L201.5 133.1L202.6 133.7L203.6 133.9L204.6 133.9L205.9 133.7L207.4 133.1L209.2 132.4L211.2 131.4L213.0 130.3L214.6 129.3L215.9 128.3L216.9 127.3L218.2 125.7L219.7 123.7L221.5 121.1L223.5 118.1L225.6 115.0L227.6 111.9L229.7 108.9L231.7 105.8L234.0 102.2L236.6 98.1L239.4 93.5L242.4 88.4L245.0 84.1L247.0 80.5L248.6 77.7L249.6 75.6L250.6 73.3L251.6 70.8L252.7 67.9L253.7 64.9L254.5 62.1L255.0 59.5L255.2 57.2L255.2 55.2L255.0 53.4L254.5 51.8L253.7 50.6L252.7 49.5L251.4 49.0L249.9 49.0L248.1 49.5L246.0 50.6L244.2 51.8L242.7 53.4L241.4 55.2L240.4 57.2L239.4 59.8L238.4 62.8L237.3 66.4L236.3 70.5L235.3 75.4L234.3 81.0L233.2 87.4L232.2 94.5L231.4 101.4L230.9 108.1L230.7 114.5L230.7 120.6L230.9 125.5L231.4 129.1L232.2 131.4L233.2 132.4L234.3 133.1L235.3 133.7L236.3 133.9L237.3 133.9L238.6 133.7L240.1 133.1L241.9 132.4L244.0 131.4L245.8 130.3L247.3 129.3L248.6 128.3L249.6 127.3L250.9 125.7L252.4 123.7L254.2 121.1L256.3 118.1L257.8 115.8L258.8 114.2L259.3 113.5M283.9 97.1L283.4 97.1L282.3 97.1L280.8 97.1L278.8 97.1L276.7 97.3L274.7 97.9L272.6 98.6L270.6 99.6L268.8 100.7L267.2 101.7L266.0 102.7L264.9 103.7L263.9 105.0L262.9 106.6L261.9 108.3L260.9 110.4L260.1 112.4L259.6 114.5L259.3 116.5L259.3 118.6L259.6 120.6L260.1 122.7L260.9 124.7L261.9 126.8L263.2 128.5L264.7 130.1L266.5 131.4L268.5 132.4L270.6 133.1L272.6 133.7L274.7 133.9L276.7 133.9L278.8 133.7L280.8 133.1L282.8 132.4L284.9 131.4L286.7 130.3L288.2 129.3L289.5 128.3L290.5 127.3L291.5 126.0L292.6 124.4L293.6 122.7L294.6 120.6L295.4 118.6L295.9 116.5L296.1 114.5L296.1 112.4L295.9 110.4L295.4 108.3L294.6 106.3L293.6 104.2L292.3 102.5L290.8 100.9L289.0 99.6L286.9 98.6L285.1 98.1L283.6 98.1L282.3 98.6L281.3 99.6L280.5 100.9L280.0 102.5L279.8 104.2L279.8 106.3L280.0 108.3L280.5 110.4L281.3 112.4L282.3 114.5L283.6 116.3L285.1 117.8L286.9 119.1L289.0 120.1L291.3 120.9L293.8 121.4L296.6 121.6L299.7 121.6L302.5 121.4L305.1 120.9L307.4 120.1L309.4 119.1L311.2 118.1L312.8 117.0L314.0 116.0L315.1 115.0L316.3 113.5L317.9 111.4L319.7 108.9L321.7 105.8L323.5 103.0L325.0 100.4L326.3 98.1L327.3 96.1L328.1 95.0L328.6 95.0L328.9 96.1L328.9 98.1L329.4 100.4L330.4 103.0L331.9 105.8L334.0 108.9L335.8 111.7L337.3 114.2L338.6 116.5L339.6 118.6L340.4 120.6L340.9 122.7L341.1 124.7L341.1 126.8L340.6 128.5L339.6 130.1L338.1 131.4L336.0 132.4L334.5 133.1L333.5 133.7L333.0 133.9M316.6 129.8L317.1 130.1L318.1 130.6L319.7 131.4L321.7 132.4L324.3 133.1L327.3 133.7L330.9 133.9L335.0 133.9L338.6 133.7L341.6 133.1L344.2 132.4L346.2 131.4L348.0 130.3L349.6 129.3L350.9 128.3L351.9 127.3L353.2 125.7L354.7 123.7L356.5 121.1L358.5 118.1L360.1 115.8L361.1 114.2L361.6 113.5"
+                        fill="none"
+                        visibility="hidden"
+                    />
+                    <g>
+                        <path
+                            id="n1"
+                            class="g name-g a"
+                            pathLength="1"
+                            d="M75.2 72.5L75.2 72.8L75.2 73.3L75.2 74.1L75.2 75.1L75.5 76.1L76.0 77.1L76.8 78.2L77.8 79.2L79.1 80.0L80.6 80.5L82.4 80.7L84.4 80.7L86.5 80.5L88.5 80.0L90.6 79.2L92.6 78.2L94.4 76.9L95.9 75.4L97.2 73.6L98.2 71.5L99.0 69.5L99.5 67.4L99.8 65.4L99.8 63.3L99.5 61.3L99.0 59.2L98.2 57.2L97.2 55.2L95.9 53.4L94.4 51.8L92.6 50.6L90.6 49.5L88.3 48.8L85.7 48.3L82.9 48.0L79.8 48.0L76.8 48.3L73.7 48.8L70.6 49.5L67.6 50.6L64.7 51.8L62.2 53.4L59.9 55.2L57.8 57.2L55.8 59.5L53.8 62.1L51.7 64.9L49.7 67.9L47.9 70.8L46.3 73.3L45.1 75.6L44.0 77.7L43.0 80.2L42.0 83.3L41.0 86.9L39.9 91.0L39.2 95.0L38.7 99.1L38.4 103.2L38.4 107.3L38.7 111.2L39.2 114.7L39.9 118.1L41.0 121.1L42.0 123.7L43.0 125.7L44.0 127.3L45.1 128.3L46.3 129.3L47.9 130.3L49.7 131.4L51.7 132.4L53.8 133.1L55.8 133.7L57.8 133.9L59.9 133.9L62.2 133.7L64.7 133.1L67.6 132.4L70.6 131.4L73.4 130.1L76.0 128.5L78.3 126.8L80.3 124.7L82.1 122.7L83.7 120.6L84.9 118.6L86.0 116.5L86.7 115.0L87.2 114.0L87.5 113.5M144.8 109.4L144.5 108.9L144.0 107.8L143.2 106.3L142.2 104.2L140.9 102.5L139.4 100.9L137.6 99.6L135.6 98.6L133.5 97.9L131.5 97.3L129.4 97.1L127.4 97.1L125.3 97.3L123.3 97.9L121.3 98.6L119.2 99.6L117.4 100.7L115.9 101.7L114.6 102.7L113.6 103.7L112.6 105.0L111.5 106.6L110.5 108.3L109.5 110.4L108.7 112.4L108.2 114.5L108.0 116.5L108.0 118.6L108.2 120.6L108.7 122.7L109.5 124.7L110.5 126.8L111.8 128.5L113.3 130.1L115.1 131.4L117.2 132.4L119.2 133.1L121.3 133.7L123.3 133.9L125.3 133.9L127.4 133.7L129.4 133.1L131.5 132.4L133.5 131.4L135.3 130.1L136.8 128.5L138.1 126.8L139.1 124.7L140.4 121.6L142.0 117.5L143.8 112.4L145.8 106.3L147.1 103.0L147.6 102.5L147.3 104.8L146.3 109.9L145.5 114.5L145.0 118.6L144.8 122.1L144.8 125.2L145.0 127.8L145.5 129.8L146.3 131.4L147.3 132.4L148.4 133.1L149.4 133.7L150.4 133.9L151.4 133.9L152.7 133.7L154.2 133.1L156.0 132.4L158.1 131.4L159.9 130.3L161.4 129.3L162.7 128.3L163.7 127.3L165.0 125.7L166.5 123.7L168.3 121.1L170.3 118.1L172.4 115.0L174.4 111.9L176.5 108.9L178.5 105.8L180.3 103.0L181.8 100.4L183.1 98.1L184.1 96.1L184.9 95.0L185.4 95.0L185.7 96.1L185.7 98.1L186.4 99.6L188.0 100.7L190.3 101.2L193.4 101.2L195.9 101.4L198.0 101.9L199.5 102.7L200.5 103.7L201.3 105.0L201.8 106.6L202.0 108.3L202.0 110.4L201.8 112.7L201.3 115.2L200.5 118.1L199.5 121.1L198.7 123.7L198.2 125.7L198.0 127.3L198.0 128.3L198.2 129.3L198.7 130.3L199.5 131.4L200.5 132.4L201.5 133.1L202.6 133.7L203.6 133.9L204.6 133.9L205.9 133.7L207.4 133.1L209.2 132.4L211.2 131.4L213.0 130.3L214.6 129.3L215.9 128.3L216.9 127.3L218.2 125.7L219.7 123.7L221.5 121.1L223.5 118.1L225.6 115.0L227.6 111.9L229.7 108.9L231.7 105.8L234.0 102.2L236.6 98.1L239.4 93.5L242.4 88.4L245.0 84.1L247.0 80.5L248.6 77.7L249.6 75.6L250.6 73.3L251.6 70.8L252.7 67.9L253.7 64.9L254.5 62.1L255.0 59.5L255.2 57.2L255.2 55.2L255.0 53.4L254.5 51.8L253.7 50.6L252.7 49.5L251.4 49.0L249.9 49.0L248.1 49.5L246.0 50.6L244.2 51.8L242.7 53.4L241.4 55.2L240.4 57.2L239.4 59.8L238.4 62.8L237.3 66.4L236.3 70.5L235.3 75.4L234.3 81.0L233.2 87.4L232.2 94.5L231.4 101.4L230.9 108.1L230.7 114.5L230.7 120.6L230.9 125.5L231.4 129.1L232.2 131.4L233.2 132.4L234.3 133.1L235.3 133.7L236.3 133.9L237.3 133.9L238.6 133.7L240.1 133.1L241.9 132.4L244.0 131.4L245.8 130.3L247.3 129.3L248.6 128.3L249.6 127.3L250.9 125.7L252.4 123.7L254.2 121.1L256.3 118.1L257.8 115.8L258.8 114.2L259.3 113.5M283.9 97.1L283.4 97.1L282.3 97.1L280.8 97.1L278.8 97.1L276.7 97.3L274.7 97.9L272.6 98.6L270.6 99.6L268.8 100.7L267.2 101.7L266.0 102.7L264.9 103.7L263.9 105.0L262.9 106.6L261.9 108.3L260.9 110.4L260.1 112.4L259.6 114.5L259.3 116.5L259.3 118.6L259.6 120.6L260.1 122.7L260.9 124.7L261.9 126.8L263.2 128.5L264.7 130.1L266.5 131.4L268.5 132.4L270.6 133.1L272.6 133.7L274.7 133.9L276.7 133.9L278.8 133.7L280.8 133.1L282.8 132.4L284.9 131.4L286.7 130.3L288.2 129.3L289.5 128.3L290.5 127.3L291.5 126.0L292.6 124.4L293.6 122.7L294.6 120.6L295.4 118.6L295.9 116.5L296.1 114.5L296.1 112.4L295.9 110.4L295.4 108.3L294.6 106.3L293.6 104.2L292.3 102.5L290.8 100.9L289.0 99.6L286.9 98.6L285.1 98.1L283.6 98.1L282.3 98.6L281.3 99.6L280.5 100.9L280.0 102.5L279.8 104.2L279.8 106.3L280.0 108.3L280.5 110.4L281.3 112.4L282.3 114.5L283.6 116.3L285.1 117.8L286.9 119.1L289.0 120.1L291.3 120.9L293.8 121.4L296.6 121.6L299.7 121.6L302.5 121.4L305.1 120.9L307.4 120.1L309.4 119.1L311.2 118.1L312.8 117.0L314.0 116.0L315.1 115.0L316.3 113.5L317.9 111.4L319.7 108.9L321.7 105.8L323.5 103.0L325.0 100.4L326.3 98.1L327.3 96.1L328.1 95.0L328.6 95.0L328.9 96.1L328.9 98.1L329.4 100.4L330.4 103.0L331.9 105.8L334.0 108.9L335.8 111.7L337.3 114.2L338.6 116.5L339.6 118.6L340.4 120.6L340.9 122.7L341.1 124.7L341.1 126.8L340.6 128.5L339.6 130.1L338.1 131.4L336.0 132.4L334.5 133.1L333.5 133.7L333.0 133.9M316.6 129.8L317.1 130.1L318.1 130.6L319.7 131.4L321.7 132.4L324.3 133.1L327.3 133.7L330.9 133.9L335.0 133.9L338.6 133.7L341.6 133.1L344.2 132.4L346.2 131.4L348.0 130.3L349.6 129.3L350.9 128.3L351.9 127.3L353.2 125.7L354.7 123.7L356.5 121.1L358.5 118.1L360.1 115.8L361.1 114.2L361.6 113.5"
+                        />
+                        <path
+                            id="n2"
+                            class="g name-g b"
+                            pathLength="1"
+                            d="M75.2 72.5L75.2 72.8L75.2 73.3L75.2 74.1L75.2 75.1L75.5 76.1L76.0 77.1L76.8 78.2L77.8 79.2L79.1 80.0L80.6 80.5L82.4 80.7L84.4 80.7L86.5 80.5L88.5 80.0L90.6 79.2L92.6 78.2L94.4 76.9L95.9 75.4L97.2 73.6L98.2 71.5L99.0 69.5L99.5 67.4L99.8 65.4L99.8 63.3L99.5 61.3L99.0 59.2L98.2 57.2L97.2 55.2L95.9 53.4L94.4 51.8L92.6 50.6L90.6 49.5L88.3 48.8L85.7 48.3L82.9 48.0L79.8 48.0L76.8 48.3L73.7 48.8L70.6 49.5L67.6 50.6L64.7 51.8L62.2 53.4L59.9 55.2L57.8 57.2L55.8 59.5L53.8 62.1L51.7 64.9L49.7 67.9L47.9 70.8L46.3 73.3L45.1 75.6L44.0 77.7L43.0 80.2L42.0 83.3L41.0 86.9L39.9 91.0L39.2 95.0L38.7 99.1L38.4 103.2L38.4 107.3L38.7 111.2L39.2 114.7L39.9 118.1L41.0 121.1L42.0 123.7L43.0 125.7L44.0 127.3L45.1 128.3L46.3 129.3L47.9 130.3L49.7 131.4L51.7 132.4L53.8 133.1L55.8 133.7L57.8 133.9L59.9 133.9L62.2 133.7L64.7 133.1L67.6 132.4L70.6 131.4L73.4 130.1L76.0 128.5L78.3 126.8L80.3 124.7L82.1 122.7L83.7 120.6L84.9 118.6L86.0 116.5L86.7 115.0L87.2 114.0L87.5 113.5M144.8 109.4L144.5 108.9L144.0 107.8L143.2 106.3L142.2 104.2L140.9 102.5L139.4 100.9L137.6 99.6L135.6 98.6L133.5 97.9L131.5 97.3L129.4 97.1L127.4 97.1L125.3 97.3L123.3 97.9L121.3 98.6L119.2 99.6L117.4 100.7L115.9 101.7L114.6 102.7L113.6 103.7L112.6 105.0L111.5 106.6L110.5 108.3L109.5 110.4L108.7 112.4L108.2 114.5L108.0 116.5L108.0 118.6L108.2 120.6L108.7 122.7L109.5 124.7L110.5 126.8L111.8 128.5L113.3 130.1L115.1 131.4L117.2 132.4L119.2 133.1L121.3 133.7L123.3 133.9L125.3 133.9L127.4 133.7L129.4 133.1L131.5 132.4L133.5 131.4L135.3 130.1L136.8 128.5L138.1 126.8L139.1 124.7L140.4 121.6L142.0 117.5L143.8 112.4L145.8 106.3L147.1 103.0L147.6 102.5L147.3 104.8L146.3 109.9L145.5 114.5L145.0 118.6L144.8 122.1L144.8 125.2L145.0 127.8L145.5 129.8L146.3 131.4L147.3 132.4L148.4 133.1L149.4 133.7L150.4 133.9L151.4 133.9L152.7 133.7L154.2 133.1L156.0 132.4L158.1 131.4L159.9 130.3L161.4 129.3L162.7 128.3L163.7 127.3L165.0 125.7L166.5 123.7L168.3 121.1L170.3 118.1L172.4 115.0L174.4 111.9L176.5 108.9L178.5 105.8L180.3 103.0L181.8 100.4L183.1 98.1L184.1 96.1L184.9 95.0L185.4 95.0L185.7 96.1L185.7 98.1L186.4 99.6L188.0 100.7L190.3 101.2L193.4 101.2L195.9 101.4L198.0 101.9L199.5 102.7L200.5 103.7L201.3 105.0L201.8 106.6L202.0 108.3L202.0 110.4L201.8 112.7L201.3 115.2L200.5 118.1L199.5 121.1L198.7 123.7L198.2 125.7L198.0 127.3L198.0 128.3L198.2 129.3L198.7 130.3L199.5 131.4L200.5 132.4L201.5 133.1L202.6 133.7L203.6 133.9L204.6 133.9L205.9 133.7L207.4 133.1L209.2 132.4L211.2 131.4L213.0 130.3L214.6 129.3L215.9 128.3L216.9 127.3L218.2 125.7L219.7 123.7L221.5 121.1L223.5 118.1L225.6 115.0L227.6 111.9L229.7 108.9L231.7 105.8L234.0 102.2L236.6 98.1L239.4 93.5L242.4 88.4L245.0 84.1L247.0 80.5L248.6 77.7L249.6 75.6L250.6 73.3L251.6 70.8L252.7 67.9L253.7 64.9L254.5 62.1L255.0 59.5L255.2 57.2L255.2 55.2L255.0 53.4L254.5 51.8L253.7 50.6L252.7 49.5L251.4 49.0L249.9 49.0L248.1 49.5L246.0 50.6L244.2 51.8L242.7 53.4L241.4 55.2L240.4 57.2L239.4 59.8L238.4 62.8L237.3 66.4L236.3 70.5L235.3 75.4L234.3 81.0L233.2 87.4L232.2 94.5L231.4 101.4L230.9 108.1L230.7 114.5L230.7 120.6L230.9 125.5L231.4 129.1L232.2 131.4L233.2 132.4L234.3 133.1L235.3 133.7L236.3 133.9L237.3 133.9L238.6 133.7L240.1 133.1L241.9 132.4L244.0 131.4L245.8 130.3L247.3 129.3L248.6 128.3L249.6 127.3L250.9 125.7L252.4 123.7L254.2 121.1L256.3 118.1L257.8 115.8L258.8 114.2L259.3 113.5M283.9 97.1L283.4 97.1L282.3 97.1L280.8 97.1L278.8 97.1L276.7 97.3L274.7 97.9L272.6 98.6L270.6 99.6L268.8 100.7L267.2 101.7L266.0 102.7L264.9 103.7L263.9 105.0L262.9 106.6L261.9 108.3L260.9 110.4L260.1 112.4L259.6 114.5L259.3 116.5L259.3 118.6L259.6 120.6L260.1 122.7L260.9 124.7L261.9 126.8L263.2 128.5L264.7 130.1L266.5 131.4L268.5 132.4L270.6 133.1L272.6 133.7L274.7 133.9L276.7 133.9L278.8 133.7L280.8 133.1L282.8 132.4L284.9 131.4L286.7 130.3L288.2 129.3L289.5 128.3L290.5 127.3L291.5 126.0L292.6 124.4L293.6 122.7L294.6 120.6L295.4 118.6L295.9 116.5L296.1 114.5L296.1 112.4L295.9 110.4L295.4 108.3L294.6 106.3L293.6 104.2L292.3 102.5L290.8 100.9L289.0 99.6L286.9 98.6L285.1 98.1L283.6 98.1L282.3 98.6L281.3 99.6L280.5 100.9L280.0 102.5L279.8 104.2L279.8 106.3L280.0 108.3L280.5 110.4L281.3 112.4L282.3 114.5L283.6 116.3L285.1 117.8L286.9 119.1L289.0 120.1L291.3 120.9L293.8 121.4L296.6 121.6L299.7 121.6L302.5 121.4L305.1 120.9L307.4 120.1L309.4 119.1L311.2 118.1L312.8 117.0L314.0 116.0L315.1 115.0L316.3 113.5L317.9 111.4L319.7 108.9L321.7 105.8L323.5 103.0L325.0 100.4L326.3 98.1L327.3 96.1L328.1 95.0L328.6 95.0L328.9 96.1L328.9 98.1L329.4 100.4L330.4 103.0L331.9 105.8L334.0 108.9L335.8 111.7L337.3 114.2L338.6 116.5L339.6 118.6L340.4 120.6L340.9 122.7L341.1 124.7L341.1 126.8L340.6 128.5L339.6 130.1L338.1 131.4L336.0 132.4L334.5 133.1L333.5 133.7L333.0 133.9M316.6 129.8L317.1 130.1L318.1 130.6L319.7 131.4L321.7 132.4L324.3 133.1L327.3 133.7L330.9 133.9L335.0 133.9L338.6 133.7L341.6 133.1L344.2 132.4L346.2 131.4L348.0 130.3L349.6 129.3L350.9 128.3L351.9 127.3L353.2 125.7L354.7 123.7L356.5 121.1L358.5 118.1L360.1 115.8L361.1 114.2L361.6 113.5"
+                        />
+                    </g>
+
+                    <g id="blade" opacity="0">
+                        <line id="b1" class="g bg1" x1="251" y1="252" x2="251" y2="252" />
+                        <line id="b2" class="g bg2" x1="251" y1="252" x2="251" y2="252" />
+                        <line id="b3" class="g bg3" x1="251" y1="252" x2="251" y2="252" />
+                    </g>
+                    <circle id="spark" r="5" cx="251" cy="252" />
+                </svg>
+
+                <div class="msg">
+                    <p class="big">¡Feliz cumpleaños!</p>
+                    <p>Que este nuevo año llegue cargado de energía, aventuras y mucha luz.</p>
+                    <p>Que cada reto lo enfrentes con valentía y cada victoria la celebres en grande.</p>
+                    <p>Un abrazo enorme de parte de Marlin.</p>
+                </div>
+            </div>
+        </div>
+        <button id="replay" type="button">Ver de nuevo</button>
+
+        <script>
+            (function () {
+                var scene = document.getElementById("scene");
+                var np = document.getElementById("np"),
+                    L = np.getTotalLength();
+                var n1 = document.getElementById("n1"),
+                    n2 = document.getElementById("n2");
+                var bl = document.getElementById("blade"),
+                    sp = document.getElementById("spark");
+                var ls = [b1, b2, b3];
+                var H = { x: 251, y: 252 },
+                    raf = 0,
+                    t0 = 0;
+                var T = { ign: 3500, ignD: 900, wr: 4600, wrD: 5000, ret: 9800, retD: 700 };
+                function ab(p) {
+                    var q = np.getPointAtLength(p * L);
+                    return { x: q.x, y: q.y };
+                }
+                function ez(p) {
+                    return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+                }
+                function lerp(a, b, p) {
+                    return { x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p };
+                }
+                function setTip(p) {
+                    ls.forEach(function (l) {
+                        l.setAttribute("x2", p.x);
+                        l.setAttribute("y2", p.y);
+                    });
+                    sp.setAttribute("cx", p.x);
+                    sp.setAttribute("cy", p.y);
+                }
+                function reset() {
+                    bl.setAttribute("opacity", 0);
+                    sp.style.opacity = 0;
+                    [n1, n2].forEach(function (n) {
+                        n.style.opacity = 0;
+                        n.style.strokeDashoffset = 1;
+                    });
+                    setTip(H);
+                }
+                function frame(now) {
+                    var t = now - t0,
+                        tip = H,
+                        u = 0;
+                    if (t >= T.ign) {
+                        bl.setAttribute("opacity", 1);
+                        var s = ab(0);
+                        if (t < T.wr) {
+                            tip = lerp(H, s, ez(Math.min(1, (t - T.ign) / T.ignD)));
+                        } else if (t < T.ret) {
+                            u = Math.min(1, (t - T.wr) / T.wrD);
+                            tip = ab(u);
+                        } else {
+                            tip = lerp(ab(1), H, ez(Math.min(1, (t - T.ret) / T.retD)));
+                            u = 1;
+                        }
+                        if (t >= T.wr) {
+                            [n1, n2].forEach(function (n) {
+                                n.style.opacity = 1;
+                                n.style.strokeDashoffset = 1 - u;
+                            });
+                        }
+                        setTip(tip);
+                        sp.style.opacity = t >= T.wr && t < T.ret ? 1 : 0;
+                        if (t >= T.ret + T.retD) {
+                            bl.setAttribute("opacity", 0);
+                            sp.style.opacity = 0;
+                            return;
+                        }
+                    }
+                    raf = requestAnimationFrame(frame);
+                }
+                function play() {
+                    cancelAnimationFrame(raf);
+                    scene.classList.remove("play");
+                    reset();
+                    void scene.offsetWidth;
+                    scene.classList.add("play");
+                    t0 = performance.now();
+                    raf = requestAnimationFrame(frame);
+                }
+                document.getElementById("replay").addEventListener("click", play);
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(play);
+                } else {
+                    play();
+                }
+            })();
+        </script>
+    </body>
+</html>
